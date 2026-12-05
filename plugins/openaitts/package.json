@@ -1,0 +1,61 @@
+{
+  "name": "openaitts",
+  "displayName": "通用语音合成",
+  "version": "1.0.2",
+  "description": "按 OpenAI 兼容的 /v1/audio/speech 合成语音：硅基流动、智谱、OpenAI 官方与各类中转站填地址和 Key 就能用。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": [
+    "voice",
+    "tts",
+    "openai"
+  ],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.openaitts.OpenAiTtsPlugin",
+    "minAppVersion": "0.1.0",
+    "settings": [
+      {
+        "key": "baseUrl",
+        "label": "服务地址",
+        "type": "text",
+        "default": "https://open.bigmodel.cn/api/paas/v4",
+        "group": "OpenAI 兼容合成",
+        "hint": "智谱 https://open.bigmodel.cn/api/paas/v4、硅基流动 https://api.siliconflow.cn、OpenAI https://api.openai.com；填到 /v1 也可以"
+      },
+      {
+        "key": "apiKey",
+        "label": "API Key",
+        "type": "secret",
+        "group": "OpenAI 兼容合成",
+        "hint": "服务商控制台创建的 Key，只存在本机"
+      },
+      {
+        "key": "model",
+        "label": "模型",
+        "type": "text",
+        "default": "glm-tts",
+        "group": "OpenAI 兼容合成",
+        "hint": "智谱 glm-tts；硅基流动 FunAudioLLM/CosyVoice2-0.5B 或 fnlp/MOSS-TTSD-v0.5；OpenAI tts-1 或 gpt-4o-mini-tts"
+      },
+      {
+        "key": "voice",
+        "label": "音色",
+        "type": "text",
+        "default": "tongtong",
+        "group": "OpenAI 兼容合成",
+        "hint": "智谱 tongtong（彤彤）、chuichui（锤锤）、xiaochen（小陈）、jam、kazi、douji、luodo；硅基流动是「模型:音色」如 FunAudioLLM/CosyVoice2-0.5B:anna；OpenAI alloy、nova、shimmer"
+      },
+      {
+        "key": "speed",
+        "label": "语速",
+        "type": "number",
+        "default": "1.0",
+        "min": 0.25,
+        "max": 4.0,
+        "group": "OpenAI 兼容合成",
+        "hint": "1.0 正常；智谱只支持 0.5–2.0，其它厂商按各自范围"
+      }
+    ]
+  }
+}

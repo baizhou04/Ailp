@@ -1,0 +1,60 @@
+{
+  "name": "breeze",
+  "displayName": "接入Breeze官网",
+  "version": "1.0.2",
+  "description": "把 Breeze 官网（api.breeze.blue）的 Breeze TTS 2 接到 App 里，用你账号里的音色合成语音。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": ["voice", "tts", "breeze"],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.breeze.BreezePlugin",
+    "minAppVersion": "0.1.0",
+    "settings": [
+      {
+        "key": "baseUrl",
+        "label": "服务地址",
+        "type": "text",
+        "default": "https://api.breeze.blue",
+        "group": "Breeze 官网",
+        "hint": "填 https://api.breeze.blue 或 https://api.breeze.blue/v1 都可以"
+      },
+      {
+        "key": "apiKey",
+        "label": "API Key",
+        "type": "secret",
+        "group": "Breeze 官网",
+        "hint": "Breeze 控制台里创建的密钥，形如 brz_ 开头，只存在本机"
+      },
+      {
+        "key": "voiceId",
+        "label": "音色 ID",
+        "type": "text",
+        "group": "Breeze 官网",
+        "hint": "你账号里的音色，形如 voc_xxxx；在 Breeze 控制台的音色页复制"
+      },
+      {
+        "key": "model",
+        "label": "模型",
+        "type": "select",
+        "default": "breeze-tts-2",
+        "options": [
+          { "value": "breeze-tts-2", "label": "breeze-tts-2" },
+          { "value": "breeze-tts-2-multilingual", "label": "breeze-tts-2-multilingual" }
+        ],
+        "group": "Breeze 官网",
+        "hint": "中文用 breeze-tts-2 即可"
+      },
+      {
+        "key": "speed",
+        "label": "语速",
+        "type": "number",
+        "default": "1.0",
+        "min": 0.5,
+        "max": 2.0,
+        "group": "Breeze 官网",
+        "hint": "0.5–2.0，默认 1.0"
+      }
+    ]
+  }
+}

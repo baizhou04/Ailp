@@ -1,0 +1,87 @@
+{
+  "name": "mood",
+  "displayName": "心情",
+  "version": "1.0.0",
+  "description": "让角色带着自己的心情说话：心情和亲近度随聊天变化，每轮把当下心境带进对话；冷落一阵后会主动发一条 QQ 消息。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": [
+    "mood",
+    "emotion",
+    "companion"
+  ],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.mood.MoodPlugin",
+    "minAppVersion": "0.1.0",
+    "settings": [
+      {
+        "key": "inject",
+        "label": "把当下心情带进对话",
+        "type": "switch",
+        "default": "true",
+        "group": "心情",
+        "hint": "每轮在提示词末尾附一句很短的心境，只影响语气，不改你写的人设；心情平常时会自动省略。"
+      },
+      {
+        "key": "judge",
+        "label": "用模型判断心情变化",
+        "type": "switch",
+        "default": "true",
+        "group": "心情",
+        "hint": "默认开启。每条消息后多一次很小的模型调用，判断这一轮让心情和亲近度怎么变，结论从下一轮开始生效；关闭后只按关键词判断。"
+      },
+      {
+        "key": "proactive_enabled",
+        "label": "允许她主动发消息",
+        "type": "switch",
+        "default": "true",
+        "group": "主动开口",
+        "hint": "开启后会按下面的规则，在你一阵没说话时主动发一条 QQ 消息；没装或没连上 QQ 机器人时不会发。"
+      },
+      {
+        "key": "proactive_gap_hours",
+        "label": "多久没聊才主动（小时）",
+        "type": "number",
+        "default": "3",
+        "min": 0.5,
+        "max": 24,
+        "group": "主动开口",
+        "hint": "从上一次你说话算起，超过这么久才会主动找你。"
+      },
+      {
+        "key": "proactive_daily_max",
+        "label": "每天最多主动几次",
+        "type": "number",
+        "default": "3",
+        "min": 0,
+        "max": 10,
+        "group": "主动开口",
+        "hint": "填 0 等于不再主动开口。两次主动之间至少隔 90 分钟。"
+      },
+      {
+        "key": "proactive_start",
+        "label": "开始时间",
+        "type": "text",
+        "default": "09:00",
+        "group": "主动开口",
+        "hint": "填 HH:MM，只在这个时间段内主动发消息，支持跨零点（如 21:00 到 01:00）。"
+      },
+      {
+        "key": "proactive_end",
+        "label": "结束时间",
+        "type": "text",
+        "default": "23:00",
+        "group": "主动开口",
+        "hint": "填 HH:MM。"
+      },
+      {
+        "key": "proactive_target",
+        "label": "发往哪里（可选）",
+        "type": "text",
+        "group": "主动开口",
+        "hint": "留空就发往最近和你私聊的 QQ 会话；也可以填 openid 或 user:openid 手动指定。需要先用 QQ 私聊过一轮才能自动识别。"
+      }
+    ]
+  }
+}

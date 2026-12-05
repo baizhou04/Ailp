@@ -1,0 +1,62 @@
+{
+  "name": "tencenttts",
+  "displayName": "接入腾讯云",
+  "version": "1.0.0",
+  "description": "把腾讯云语音合成（TextToVoice）接到 App 里，用你账号里的音色朗读回复，替代 Breeze 官网那套。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": [
+    "voice",
+    "tts",
+    "tencent"
+  ],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.tencenttts.TencentTtsPlugin",
+    "minAppVersion": "0.1.0",
+    "settings": [
+      {
+        "key": "secretId",
+        "label": "腾讯云 SecretId",
+        "type": "text",
+        "group": "腾讯云语音合成",
+        "hint": "与「语音识别」可填同一对：访问管理 → API 密钥管理里的 SecretId"
+      },
+      {
+        "key": "secretKey",
+        "label": "腾讯云 SecretKey",
+        "type": "secret",
+        "group": "腾讯云语音合成",
+        "hint": "与 SecretId 配对的密钥，建议用只授权语音合成与识别的子账号"
+      },
+      {
+        "key": "voiceType",
+        "label": "音色 ID",
+        "type": "text",
+        "default": "101001",
+        "group": "腾讯云语音合成",
+        "hint": "101001 智瑜（女）、101002 智聆（女）、101003 智美（女）、101000 智侠（男）、101050 WeJack、101051 WeRose；完整列表见控制台音色列表"
+      },
+      {
+        "key": "speed",
+        "label": "语速",
+        "type": "number",
+        "default": "0",
+        "min": -2,
+        "max": 6,
+        "group": "腾讯云语音合成",
+        "hint": "0 正常；-2 约 0.6 倍，2 约 1.5 倍，6 约 2.5 倍"
+      },
+      {
+        "key": "volume",
+        "label": "音量",
+        "type": "number",
+        "default": "0",
+        "min": -10,
+        "max": 10,
+        "group": "腾讯云语音合成",
+        "hint": "0 正常，越大越响"
+      }
+    ]
+  }
+}

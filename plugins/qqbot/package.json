@@ -1,0 +1,34 @@
+{
+  "name": "qqbot",
+  "displayName": "接入QQ机器人",
+  "version": "2.1.3",
+  "description": "接 QQ 官方机器人，在群聊 @ 或私聊它时，用阿菱的人格和记忆回复。连接与消息处理都在插件包里。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": ["qq", "bot", "qqbot"],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.qqbot.QqBotPlugin",
+    "minAppVersion": "0.1.0",
+    "settings": [
+      {
+        "key": "appId",
+        "label": "AppID",
+        "type": "text",
+        "hint": "QQ 开放平台机器人的 AppID"
+      },
+      {
+        "key": "appSecret",
+        "label": "AppSecret",
+        "type": "secret",
+        "hint": "只保存在本机，卸载插件时默认保留"
+      },
+      {
+        "key": "replyAll",
+        "label": "回复所有消息",
+        "type": "switch",
+        "hint": "关闭时只回复 @ 机器人的消息"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "voice",
+  "displayName": "语音识别",
+  "version": "1.4.0",
+  "description": "把你说的话转成文字：支持腾讯云一句话识别与 OpenAI Whisper 兼容的 /v1/audio/transcriptions。语音合成交给「接入Breeze官网」等合成插件。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": [
+    "voice",
+    "asr",
+    "tts"
+  ],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.voice.VoicePlugin",
+    "minAppVersion": "0.1.0",
+    "settings": [
+      {
+        "key": "asrProvider",
+        "label": "识别服务",
+        "type": "select",
+        "default": "tencent",
+        "group": "识别服务",
+        "hint": "腾讯云一句话识别直接用 SecretId/SecretKey 签名，不需要另外搭服务",
+        "options": [
+          {
+            "value": "tencent",
+            "label": "腾讯云一句话识别"
+          },
+          {
+            "value": "whisper",
+            "label": "Whisper 兼容接口"
+          }
+        ]
+      },
+      {
+        "key": "tcSecretId",
+        "label": "腾讯云 SecretId",
+        "type": "text",
+        "group": "腾讯云一句话识别",
+        "showWhen": {
+          "key": "asrProvider",
+          "value": "tencent"
+        },
+        "hint": "访问管理 → API 密钥管理里的 SecretId，建议用只有语音识别权限的子账号密钥"
+      },
+      {
+        "key": "tcSecretKey",
+        "label": "腾讯云 SecretKey",
+        "type": "secret",
+        "group": "腾讯云一句话识别",
+        "showWhen": {
+          "key": "asrProvider",
+          "value": "tencent"
+        },
+        "hint": "与 SecretId 配对的密钥"
+      },
+      {
+        "key": "tcEngine",
+        "label": "识别引擎",
+        "type": "text",
+        "default": "16k_zh",
+        "group": "腾讯云一句话识别",
+        "showWhen": {
+          "key": "asrProvider",
+          "value": "tencent"
+        },
+        "hint": "16k_zh 中文通用、16k_zh-PY 中英粤、16k_en 英语；中文场景保持默认即可"
+      },
+      {
+        "key": "asrBase",
+        "label": "识别地址",
+        "type": "text",
+        "default": "https://api.openai.com",
+        "group": "Whisper 兼容接口",
+        "showWhen": {
+          "key": "asrProvider",
+          "value": "whisper"
+        },
+        "hint": "提供 /v1/audio/transcriptions 的服务地址，填到 /v1 也可以"
+      },
+      {
+        "key": "asrKey",
+        "label": "识别 API Key",
+        "type": "secret",
+        "group": "Whisper 兼容接口",
+        "showWhen": {
+          "key": "asrProvider",
+          "value": "whisper"
+        },
+        "hint": "识别服务的 API Key"
+      },
+      {
+        "key": "asrModel",
+        "label": "识别模型",
+        "type": "text",
+        "default": "whisper-1",
+        "group": "Whisper 兼容接口",
+        "showWhen": {
+          "key": "asrProvider",
+          "value": "whisper"
+        },
+        "hint": "常见值：whisper-1、SenseVoiceSmall、whisper-large-v3"
+      }
+    ]
+  }
+}

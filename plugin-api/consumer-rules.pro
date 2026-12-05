@@ -1,0 +1,2 @@
+-keep interface com.chayu.plugin.api.** { *; }
+-keep class com.chayu.plugin.api.** { *; }

@@ -1,0 +1,89 @@
+{
+  "name": "aliyun",
+  "displayName": "接入阿里百炼",
+  "version": "1.4.0",
+  "description": "一个插件同时提供语音识别与语音合成：qwen3-asr-flash 听，qwen-audio-3.1-tts-flash 说，支持用复刻音色。",
+  "author": "baizhou04",
+  "license": "MIT",
+  "keywords": [
+    "voice",
+    "asr",
+    "tts",
+    "aliyun"
+  ],
+  "main": "classes.dex",
+  "chayu": {
+    "entry": "com.chayu.plugin.aliyun.AliyunPlugin",
+    "minAppVersion": "0.1.0",
+    "actions": [
+      {
+        "id": "clone",
+        "label": "上传音频复刻音色",
+        "hint": "从手机里选一段 10~60 秒的干净人声（wav/mp3/m4a 等，App 会自动转成 WAV）；生成后自动启用，不用去网页",
+        "audioFile": true
+      }
+    ],
+    "settings": [
+      {
+        "key": "apiKey",
+        "label": "百炼 API Key",
+        "type": "secret",
+        "group": "阿里云百炼",
+        "hint": "百炼控制台 → API-KEY 管理里创建，sk- 开头；同一把 Key 同时用于识别与合成"
+      },
+      {
+        "key": "baseUrl",
+        "label": "服务地址",
+        "type": "text",
+        "default": "https://dashscope.aliyuncs.com",
+        "group": "阿里云百炼",
+        "hint": "默认值即可；想用业务空间专属域名时填 https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com"
+      },
+      {
+        "key": "asrModel",
+        "label": "识别模型",
+        "type": "select",
+        "remote": true,
+        "default": "qwen3-asr-flash",
+        "group": "语音识别",
+        "hint": "点「拉取」从百炼实时读取可选识别模型",
+        "options": [
+          { "value": "qwen3-asr-flash", "label": "qwen3-asr-flash（默认）" },
+          { "value": "qwen-audio-3.1-asr-flash", "label": "qwen-audio-3.1-asr-flash（方言更多）" }
+        ]
+      },
+      {
+        "key": "ttsModel",
+        "label": "合成模型",
+        "type": "select",
+        "remote": true,
+        "default": "qwen-audio-3.1-tts-flash",
+        "group": "语音合成",
+        "hint": "点「拉取」从百炼实时读取可选合成模型；换模型后复刻音色要同步重建",
+        "options": [
+          { "value": "qwen-audio-3.1-tts-flash", "label": "qwen-audio-3.1-tts-flash（默认，支持复刻）" },
+          { "value": "qwen-audio-3.1-tts-plus", "label": "qwen-audio-3.1-tts-plus（音质更好）" }
+        ]
+      },
+      {
+        "key": "voiceId",
+        "label": "音色 ID",
+        "type": "select",
+        "remote": true,
+        "default": "longanhuan_v3.1",
+        "group": "语音合成",
+        "hint": "点「拉取」列出你账号下已复刻的音色（带备注名）与系统音色",
+        "options": [
+          { "value": "longanhuan_v3.1", "label": "longanhuan_v3.1（系统音色）" }
+        ]
+      },
+      {
+        "key": "voiceLabel",
+        "label": "下一个音色的备注名",
+        "type": "text",
+        "group": "语音合成",
+        "hint": "复刻前可以填一个名字（如「小七」），之后音色列表里就按这个名字显示；留空会自动按时间命名"
+      }
+    ]
+  }
+}
